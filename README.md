@@ -6,4 +6,4 @@ Below is some commentary on the challenges. Look at the source(s) for more detai
 
 ## Day 1
 
-Not much to say about the first puzzle. `frequencies`  and `sort-by` make a welcome appearance and dothe heavy lifting.
+Not much to say about the first puzzle. `frequencies`  and `sort-by` make a welcome appearance and do the heavy lifting.
