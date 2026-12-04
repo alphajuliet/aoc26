@@ -1,4 +1,4 @@
-(ns aoc25.util
+(ns util
   (:require [clojure.string :as str]
             [clojure.edn :as edn]
             [clojure.pprint :as pp]
