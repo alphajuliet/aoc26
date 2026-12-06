@@ -11,3 +11,9 @@ Not much to say about the first puzzle. `frequencies`  and `sort-by` make a welc
 ## Day 2
 
 This one is simple enough if you map the letters to an integer group modulo 6, with a slight twist when it comes to the zero. A simple fold traverses the program in part 1. In part 2, there is a clear pattern to the rearranged programs. Spot that and you're done.
+
+## Day 3
+
+The difficulty lifts a little and we're looking for points that define a square. Some filtering on row and column numbers is straightforward for part 1, but part 2 throws a curve ball in that we need to look for rotated squares as well, and on any angle. 
+
+Some basic geometry helps but the integer grid makes it hard to ensure that your calculated points lie exactly where you need them. Importantly, the puzzle question is also not at all clear on what a rotation looks like for non-trivial cases so the sample answers are not obvious. I'm disappointed with this one, and may come back to it later.
