@@ -17,3 +17,9 @@ This one is simple enough if you map the letters to an integer group modulo 6, w
 The difficulty lifts a little and we're looking for points that define a square. Some filtering on row and column numbers is straightforward for part 1, but part 2 throws a curve ball in that we need to look for rotated squares as well, and on any angle. 
 
 Some basic geometry helps but the integer grid makes it hard to ensure that your calculated points lie exactly where you need them. Importantly, the puzzle question is also not at all clear on what a rotation looks like for non-trivial cases so the sample answers are not obvious. I'm disappointed with this one, and may come back to it later.
+
+## Day 4
+
+And then there's day 4. At this point I have no idea how to solve this, and I'm resisting the urge to go look at Reddit for clues. I get the problem but have no starting point for how to attack it other than brute force, which I want to avoid. I will give it some thought in my spare moments but for now, will move on.
+
+
