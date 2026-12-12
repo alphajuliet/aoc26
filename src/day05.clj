@@ -7,7 +7,7 @@
 
 (def keys
   (insta/parser
-   "<Keys> := Key (<Space> Key)* <NL>
+    "<Keys> := Key (<Space> Key)* <NL>
     <Key> := <'['> (Load | Mul | Div | Repl | Oct | Bksp) <']'>
     Load := Number
     Mul := <'*'> Number
@@ -63,12 +63,34 @@
          (map #(reduce exec 0 %))
          set
          (apply +))))
+
+(defn end-value-sum 
+  "Claude's solution to part 2"
+  [instrs]
+  (let [^booleans seen (boolean-array 10000)]
+    (aset seen 0 true)
+    (loop [stack [0]
+           total 0]
+      (if-let [acc (peek stack)]
+        (let [[stack' halts?]
+              (reduce (fn [[s halts?] inst]
+                        (let [v (exec acc inst)]
+                          (cond
+                            (>= v 10000) [s true]
+                            (aget seen v) [s halts?]
+                            :else (do (aset seen v true)
+                                      [(conj s v) halts?]))))
+                      [(pop stack) false]
+                      instrs)]
+          (recur stack' (+ total acc)))
+        total))))
   
 (defn part2
   "Solution for part 2"
   [fname]
-  (read-data fname))
-  
+  (let [instrs (read-data fname)]
+    (end-value-sum instrs))) 
+
 (def testf1 "data/day05-test.txt")
 (def inputf1 "data/day05-input.txt")
 (def testf2 "data/day05-test.txt")
