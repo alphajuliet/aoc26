@@ -6,12 +6,12 @@
 (defn v-add
   "Vector add"
   [v1 v2]
-  (map + v1 v2))
+  (mapv + v1 v2))
 
 (defn v-mid
   "Midpoint of two vectors"
   [v1 v2]
-  (map #(/ % 2) (v-add v1 v2)))
+  (mapv #(/ % 2) (v-add v1 v2)))
 
 (def instructions
   (insta/parser 
@@ -41,6 +41,7 @@
           :Instr (partial apply merge)})))
 
 (defn find-coord
+  "Recursively find the coordinate of a given node."
   [tree node]
   (let [[instr & args] (tree node)]
     (case instr
@@ -58,18 +59,17 @@
 (defn part2
   "Solution for part 2"
   [fname]
-  (read-data fname))
-  
-(def testf1 "data/day07-test.txt")
-(def inputf1 "data/day07-input.txt")
-(def testf2 "data/day07-test.txt")
-(def inputf2 "data/day07-input.txt")
+  (let [instrs (read-data fname)]
+    instrs))
+
+(def testf "data/day07-test.txt")
+(def inputf "data/day07-input.txt")
 
 (comment
-  (part1 testf1)
-  (part1 inputf1)
+  (part1 testf)
+  (part1 inputf)
 
-  (part2 testf2)
-  (part2 inputf2))
+  (part2 testf)
+  (part2 inputf))
 
 ;; The End

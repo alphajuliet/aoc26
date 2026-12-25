@@ -29,3 +29,9 @@ This one is about building a toy microcontroller. Half the battle is parsing the
 ## Day 6
 
 My thinking on part 1 was that this is a graph problem so I pulled out `ubergraph` to find the point that was the furthest from the perimeter. That worked fine. Part 2 is more of a challenge because we need to assign coordinates for an arbitrary orientation to the graph nodes. We test which orientation (reflections and rotations) fit the given coordinates and then extrapolate the coordinates to the other nodes.
+
+## Day 7
+
+The first challenge in part 1 is to parse the input, so I pulled out `instaparser` again, and got it to generate me a nice tree structure that I could then recurse to find the coordinates of the shovel, which was a nice elegant solution. Part 2, however, is a beast, and everyone is finding it hard. I'm keen to move on, so unlikely to finish this one.
+
+
