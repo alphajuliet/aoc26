@@ -20,7 +20,7 @@ Some basic geometry helps but the integer grid makes it hard to ensure that your
 
 ## Day 4
 
-And then there's day 4. At this point I have no idea how to solve this, and I'm resisting the urge to go look at Reddit for clues. I get the problem but have no starting point for how to attack it other than brute force, which I want to avoid. I will give it some thought in my spare moments but for now, will move on.
+And then there's day 4. At this point I have no idea how to solve this, and I'm resisting the urge to go look at Reddit for clues. I get the problem but have no starting point for how to attack it other than brute force, which I want to avoid. I will give it some thought in my spare moments but for now, will move on. Some days in, I have been thinking about this and understand the problem better, but haven't yet come up with an elegant solution. 
 
 ## Day 5
 
@@ -33,5 +33,9 @@ My thinking on part 1 was that this is a graph problem so I pulled out `ubergrap
 ## Day 7
 
 The first challenge in part 1 is to parse the input, so I pulled out `instaparser` again, and got it to generate me a nice tree structure that I could then recurse to find the coordinates of the shovel, which was a nice elegant solution. Part 2, however, is a beast, and everyone is finding it hard. I'm keen to move on, so unlikely to finish this one.
+
+## Day 8
+
+Part 1 is a doddle. We just iterate the algorithm over a few steps and extract the answer. But that's not going to cut it for part 2 of course, given the massive number. So we need to find a formula that gives us the symbol at a given position based on a finite input list. Claude took the lead in developing that formula, and then we plugged it in. Done.
 
 

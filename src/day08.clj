@@ -13,7 +13,7 @@
 (defn extend-str
   "Extend the current password"
   [s a]
-  (let [src (subs s a (+ a (inc a)))]
+  (let [src (subs s a (inc (* 2 a)))]
     (str s (str/join (reverse src)))))
 
 (defn generate-pwd
@@ -26,6 +26,15 @@
         (subs s' start (+ start length))
         (recur s' (inc i))))))
 
+(defn source-index 
+  "Use an iterative formula for the index of the input at the nth position"
+  [m n]
+  (if (<= n m)
+    n
+    (let [k (- n m)
+          i (quot (inc (long (Math/sqrt (- (* 8 k) 7)))) 2)]
+      (recur m (- (+ m (quot (* i (+ i 3)) 2)) n)))))
+
 (defn part1
   "Solution for part 1"
   [fname]
@@ -35,7 +44,12 @@
 (defn part2
   "Solution for part 2"
   [fname]
-  (read-data fname))
+  (let [[s a b] (read-data fname)
+        m (count s)
+        indices (for [i (range b)] (source-index m (+ i a 100000000000000N)))]
+    (->> indices
+         (map #(nth s (dec (int %))))
+         str/join)))
 
 (def testf1 "data/day08-test.txt")
 (def inputf1 "data/day08-input.txt")
