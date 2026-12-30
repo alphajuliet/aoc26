@@ -8,10 +8,33 @@
        slurp
        str/split-lines))
 
+(defn uniform?
+  "True if all non-wildcard characters in `cs` are equal."
+  [cs]
+  (let [cs (remove #{\?} cs)]
+    (or (empty? cs) (apply = cs))))
+
+(defn can-print-in?
+  "True if `s` can be printed by a repeating stamp of length `n`,
+  where \\? matches any character."
+  [n s]
+  (every? #(uniform? (take-nth n (drop % s)))
+          (range n)))
+
+(defn find-stamp-length
+  "Iterate to find the stamp length"
+  [s]
+  (let [n (count s)]
+    (some #(when (can-print-in? % s) %) 
+          (range 1 (inc n)))))
+
 (defn part1
   "Solution for part 1"
   [fname]
-  (read-data fname))
+  (->> fname 
+       read-data
+       (map find-stamp-length)
+       (apply +)))
   
 (defn part2
   "Solution for part 2"
