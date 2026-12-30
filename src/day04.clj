@@ -39,11 +39,14 @@
 (defn part2
   "Solution for part 2"
   [fname]
-  (read-data fname))
+  (->> fname
+       read-data
+       str/join
+       find-stamp-length))
   
 (def testf1 "data/day04-test.txt")
 (def inputf1 "data/day04-input.txt")
-(def testf2 "data/day04-test.txt")
+(def testf2 "data/day04-test2.txt")
 (def inputf2 "data/day04-input.txt")
 
 (comment

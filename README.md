@@ -22,6 +22,8 @@ Some basic geometry helps but the integer grid makes it hard to ensure that your
 
 And then there's day 4. At this point I have no idea how to solve this, and I'm resisting the urge to go look at Reddit for clues. I get the problem but have no starting point for how to attack it other than brute force, which I want to avoid. I will give it some thought in my spare moments but for now, will move on. Some days in, I have been thinking about this and understand the problem better, but haven't yet come up with an elegant solution. 
 
+So it turns out that I was way overthinking this, and looking at someone's very simple Haskell solution showed me the way. I turned it into elegant Clojure and parts 1 and 2 popped out quickly.
+
 ## Day 5
 
 This one is about building a toy microcontroller. Half the battle is parsing the input, so I pulled out `instaparser` and wrote a grammar for the input data. Part 1 required executing all the possible programs and tallying the outputs. For part 2, Claude and I turned it around to list all the destinations and see how many ways we can get to them. A joint effort.
